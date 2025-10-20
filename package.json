@@ -1,0 +1,27 @@
+{
+  "name": "tomate-produtivo",
+  "version": "1.0.0",
+  "description": "Tomate Produtivo — interface estática com exemplo de uso React via CDN",
+  "private": true,
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s . -l 3000",
+    "dev": "live-server --open=./index.html --port=3000",
+    "build": "echo \"No build step configured for this static project.\"",
+    "lint": "eslint . --ext .js,.jsx"
+  },
+  "keywords": [
+    "pomodoro",
+    "tomato",
+    "react",
+    "frontend",
+    "static"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.0",
+    "eslint": "^8.50.0"
+  }
+}

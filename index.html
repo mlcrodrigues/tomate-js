@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Tomate Produtivo</title>
+  </head>
+  <body>
+    <header>
+      <h1>Tomate Produtivo</h1>
+      <p>Administre seu tempo de forma criativa</p>
+    </header>
+
+    <main>
+      <div id="root"></div>
+    </main>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+    
+      function useWindowWidth() {
+        const [width, setWidth] = React.useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
+        React.useEffect(() => {
+          const onResize = () => setWidth(window.innerWidth);
+          window.addEventListener("resize", onResize);
+          return () => window.removeEventListener("resize", onResize);
+        }, []);
+        return width;
+      }
+
+      const cards = [
+        {
+          title: "Pomodoro Timer",
+          desc: "Seu guia para alternar entre produção e descanso.",
+          img: "img/tomate-featured.jpg",
+          href: "pomodoro-instrucao.html",
+          color: "tomato"
+        },
+        {
+          title: "Listas",
+          desc: "Organize suas listas: mercado, tarefas, coisas para fazer.",
+          img: "img/listas-featured.jpg",
+          href: "listas.html",
+          color: "navy"
+        },
+        {
+          title: "Crônicas e Contos",
+          desc: "Alterne seu tempo livre com romances, comédias, fantasias...",
+          img: "img/textos-features.jpg",
+          color: "gold"
+        },
+      ];
+
+      function Card({ title, desc, img, href, color }) {
+        const content = (
+          <div className={"card " + (color || "")}>
+            <div className="card-color">
+              <img src={img} alt={title} />
+            </div>
+            <div className="card-content">
+              <h3 className="card-title">{title}</h3>
+              <p className="card-desc">{desc}</p>
+            </div>
+          </div>
+        );
+
+        if (href) {
+          return (
+            <a className="card-link" href={href} aria-label={title} style={{ textDecoration: "none", color: "inherit" }}>
+              {content}
+            </a>
+          );
+        }
+        return (
+          <button type="button" className="card-button" style={{ background: "transparent", border: "none", padding: 0 }}>
+            {content}
+          </button>
+        );
+      }
+
+      function App() {
+        const width = useWindowWidth();
+        return (
+          <section style={{ position: "relative", width: "100%", display: "flex", justifyContent: "center" }}>
+            <div className="cards-container" role="list">
+              {cards.map((c, i) => (
+                <div key={i} role="listitem">
+                  <Card {...c} />
+                </div>
+              ))}
+            </div>
+
+            <div className="soon" aria-hidden="true">EM BREVE</div>
+          </section>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>

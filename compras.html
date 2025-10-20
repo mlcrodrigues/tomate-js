@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Compras — Tomate Produtivo</title>
+  <link rel="stylesheet" href="listas.css" />
+</head>
+<body class="page compras" data-list="compras">
+  <header class="site-header header-accent">
+    <a class="back" href="listas.html">← Voltar</a>
+    <h1>Compras da semana</h1>
+  </header>
+
+  <main class="container">
+    <form id="form-add" class="add-row" onsubmit="return false;">
+      <input id="input-item" class="field" placeholder="Adicione um novo item" autocomplete="off" />
+      <button id="btn-add" class="btn btn-primary">Criar</button>
+    </form>
+
+    <ul id="list" class="items-list" aria-live="polite"></ul>
+
+    <div id="toast" class="toast hidden">
+      <span class="toast-icon">⚠️</span>
+      <span id="toast-text">O item foi removido da lista</span>
+      <button id="toast-close" class="toast-close" aria-label="Fechar">✕</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
